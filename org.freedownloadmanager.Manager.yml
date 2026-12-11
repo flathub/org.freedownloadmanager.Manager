@@ -19,6 +19,9 @@ finish-args:
   - --talk-name=com.canonical.Unity.LauncherEntry
   - --talk-name=org.kde.StatusNotifierWatcher
   - --filesystem=xdg-download
+  - --filesystem=xdg-config/google-chrome/NativeMessagingHosts:create
+  - --filesystem=xdg-config/BraveSoftware/Brave-Browser/NativeMessagingHosts:create
+  - --filesystem=home/.mozilla/native-messaging-hosts:create
   - --env=LD_LIBRARY_PATH=/app/lib:/app/extra/usr/lib:/app/extra/usr/lib/x86_64-linux-gnu
 
 modules:
@@ -83,6 +86,15 @@ modules:
         sha256: e0c77e6e96843581ff2668dc9a10f676be0e78209ef198e98646184858efe164
 
 
+  - name: wenativehost-fix
+    buildsystem: simple
+    build-commands:
+        - cc -shared -fPIC -O2 -o wenativehost-fix.so wenativehost-fix.c -ldl
+        - install -Dm755 wenativehost-fix.so ${FLATPAK_DEST}/lib/wenativehost-fix.so
+    sources:
+      - type: file
+        path: wenativehost-fix.c
+
   - name: fdm
     buildsystem: simple
     build-commands:
@@ -126,8 +138,31 @@ modules:
       - type: script
         dest-filename: fdm-wrapper.sh
         commands:
-          - set -euo pipefail
-          - exec /app/extra/opt/freedownloadmanager/fdm "$@"
+          - |
+            set -euo pipefail
+
+            exports_dir=$(sed -n 's|^app-path=\(/.*\)/app/.*|\1|p' /.flatpak-info)
+            export FDM_WENATIVEHOST_PATH="${exports_dir:-/var/lib/flatpak}/exports/bin/org.freedownloadmanager.Manager"
+
+            export LD_PRELOAD="/app/lib/wenativehost-fix.so${LD_PRELOAD:+:$LD_PRELOAD}"
+
+            readonly chromium_origins=(
+                'chrome-extension://ahmpjcflkgiildlgicmcieglgoilbfdp/'
+                'chrome-extension://mdfcjfioplkdchnhcpcobaheocanedjg/'
+            )
+
+            readonly firefox_extensions=(
+                'fdm_ffext@freedownloadmanager.org'
+                'fdm_ffext2@freedownloadmanager.org'
+            )
+
+            if [[ -n "${1-}" && " ${chromium_origins[*]} " =~ $1 ]] ||
+                [[ -n "${2-}" && " ${firefox_extensions[*]} " =~ $2 ]]; then
+                exec /app/extra/opt/freedownloadmanager/wenativehost "$@"
+            else
+                exec /app/extra/opt/freedownloadmanager/fdm "$@"
+            fi
+            
 
 
 

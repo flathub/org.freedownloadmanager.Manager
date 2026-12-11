@@ -120,8 +120,8 @@ modules:
           - x86_64
         filename: freedownloadmanager.deb
         url: https://files2.freedownloadmanager.org/6/latest/freedownloadmanager.deb
-        sha256: 5cb172a75d91b48b830b524efeca231579345895fcdf76d57ac6a87308bd0832
-        size: 43302660
+        sha256: 7313eb2ba7096df50b17519049024df702f9eef093389db60bc63a6753b8fa60
+        size: 45968824
 
 
       # ---------  apply_extra: unpacks the deb downloaded during installation --------

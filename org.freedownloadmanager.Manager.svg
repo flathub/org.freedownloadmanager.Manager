@@ -1,7 +1,5 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <!-- Created with Inkscape (http://www.inkscape.org/) -->
-<svg width="256" height="256" viewBox="0 0 256 256" version="1.1" id="svg1" xml:space="preserve" xmlns="http://www.w3.org/2000/svg" xmlns:svg="http://www.w3.org/2000/svg">
-  <defs id="defs1"/>
+<svg width="256" height="256" viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg">
   <g id="layer1">
     <path d="M 41.488281,0 C 18.503425,0 0,18.503425 0,41.488281 V 214.51172 C 0,237.49658 18.503425,256 41.488281,256 h 2.964844 V 70.861328 c 0,-16.271969 13.099124,-29.373047 29.371094,-29.373047 H 256 C 256,18.503425 237.49658,0 214.51172,0 Z" style="fill:#033f62;stroke:#000000;stroke-width:0;stroke-linecap:square;stroke-miterlimit:10;paint-order:stroke markers fill" id="path16"/>
     <path d="M 256,87.201172 H 90.166016 v 58.607418 l 59.953124,0.40625 v -32.69531 l 79.27344,55.67969 -79.27344,55.67969 v -32.69532 l -59.953124,0.40625 V 256 H 214.51172 C 237.49658,256 256,237.49658 256,214.51172 Z" style="fill:#05a3d7;fill-opacity:1;stroke:#000000;stroke-width:0;stroke-linecap:square;stroke-miterlimit:10;paint-order:stroke markers fill" id="path17"/>
